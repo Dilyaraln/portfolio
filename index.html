@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diliara Gafarova</title>
+<style>
+
+:root{
+  --bg:#050506;
+  --text:#f4f4f5;
+  --text-dim:#a1a1a8;
+  --glass:rgba(255,255,255,.09);          
+  --glass-strong:rgba(78,78,84,.55);      
+  --glass-line:rgba(255,255,255,.10);
+  --blur:24px;
+  
+  --fs-xs:13px; --fs-s:15px; --fs-m:17px; --fs-l:22px; --fs-xl:28px;
+  
+  --r-media:40px; --r-card:28px; --r-pill:999px; --r-step:12px;
+  --media-w:760px;                        
+  --card-w:76%;                           
+  
+  --tag-graph:#fcc953; --tag-chislo:#66a3ff; --tag-sphere:#e1a8fb; --tag-camfit:#ffa842; --tag-other:#d9d9de;
+  --glow:var(--tag-graph);
+  
+  --ring-school:#e04bd8; --ring-exam:#f4a42a; --ring-higher:#2f8cf5;
+  --font:-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-display:-apple-system,"SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+@media (max-width:767px){ :root{ --r-media:24px; --r-card:20px; --card-w:90%; } }
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .blob,.steps .label{transition:none} }
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+
+#bg{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(60% 55% at 72% 22%,rgba(255,255,255,.12),transparent 70%),var(--bg)}
+#bg canvas{display:block}
+
+
+#bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .8s ease}
+body.is-case #bg::after{opacity:.78}
+@media (prefers-reduced-motion:reduce){ #bg::after{transition:none} }
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+
+@property --c{syntax:"<color>";inherits:true;initial-value:transparent}
+.blob{position:absolute;opacity:.28;transition:--c .8s ease}
+.blob::before{content:"";position:absolute;inset:-160px;
+  background:radial-gradient(closest-side,var(--c) 12%,transparent 100%)}
+.blob.b1{width:340px;height:300px;left:6%;top:18%;--c:#8a8a92}
+.blob.b2{width:420px;height:380px;left:4%;top:56%;--c:var(--glow)}
+.blob.b3{width:260px;height:240px;left:22%;top:66%;--c:#6f7d8c;opacity:.22}
+@media (max-width:767px){ .blob{opacity:.18} }
+
+
+:root{--pill-bg:rgba(255,255,255,.94);--pill-text:#111113}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 32px;pointer-events:none}
+header > *{pointer-events:auto}
+header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--bg) 0%,rgba(5,5,6,.82) 55%,transparent)}
+.logo{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--text);text-decoration:none;
+  display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;gap:20px}
+nav a{color:var(--text-dim);text-decoration:none;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px}
+nav a[aria-current="page"]{color:var(--text)}
+nav a:hover{color:var(--text)}
+.head-actions{display:flex;gap:6px}
+.round,.pill{height:44px;border-radius:999px;background:var(--pill-bg);color:var(--pill-text);border:0;font:500 14px var(--font);display:inline-flex;align-items:center;justify-content:center}
+.round{width:44px}
+.pill{padding:0 20px;text-decoration:none}
+.logo:focus-visible,nav a:focus-visible,.round:focus-visible,.pill:focus-visible,.step:focus-visible,.cta:focus-visible,.media:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.media:focus:not(:focus-visible){outline:none}
+@media (max-width:640px){ nav{display:none} header{padding:16px} }
+
+
+.steps{position:fixed;left:32px;top:50%;transform:translateY(-50%);z-index:10;display:flex;align-items:flex-start;gap:14px}
+.steps ol{list-style:none;padding:6px;margin:0;border-radius:18px;display:flex;flex-direction:column;gap:4px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+.step{width:44px;height:44px;border:0;border-radius:var(--r-step);background:transparent;color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font:500 var(--fs-xs) var(--font)}
+.step .n{display:none}
+.step .dot{width:6px;height:6px;border-radius:50%;background:var(--text-dim)}
+.step[aria-current="true"]{background:rgba(255,255,255,.14)}
+.step[aria-current="true"] .n{display:block}
+.step[aria-current="true"] .dot{display:none}
+.step:hover:not([aria-current="true"]) .dot{background:var(--text)}
+.steps .label{font-size:var(--fs-s);color:var(--text);white-space:nowrap;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+@media (max-width:1320px){ .steps .label{display:none} }
+@media (max-width:767px){ .steps{display:none} }
+
+@media (min-width:768px){ body > main{--col-w:min(var(--media-w), 100vw - 2 * 106px)} }
+
+
+
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
+  --col-w:min(var(--media-w), 100vw - 32px);
+  --photo-h:calc(var(--col-w) * .625);
+  padding:calc(100svh - var(--photo-h) * .4) 16px calc(50svh)}
+#list{width:100%;display:flex;flex-direction:column;align-items:center}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.project{position:relative;width:var(--col-w);display:flex;flex-direction:column;align-items:center;
+  transform-origin:50% 30%;will-change:transform,opacity}
+.project + .project{margin-top:48px}             
+
+.project .media::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.35) 55%,rgba(0,0,0,0))}
+.media-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 36px 30px;color:#fff;text-align:left}
+.media-title{font:500 var(--fs-l)/1.2 var(--font-display);letter-spacing:-.01em}
+.media-sub{margin-top:6px;max-width:560px;text-wrap:balance;font-size:var(--fs-s);line-height:1.4;color:rgba(255,255,255,.78)}   
+.project .media.web .legend{display:none}
+.project .media.web{--lg:104px}           
+@media (max-width:767px){ .media-cap{padding:0 20px 18px} .media-title{font-size:var(--fs-m)} .media-sub{font-size:var(--fs-xs)} .project + .project{margin-top:24px}
+  .project .media.web{aspect-ratio:16/10;--lg:100px} .project .media.web .axis{display:none} }   
+.media{position:relative;z-index:2;width:100%;aspect-ratio:16/10;border-radius:var(--r-media);overflow:hidden;
+  background:#141416;box-shadow:0 30px 60px rgba(0,0,0,.45);display:block;color:inherit;text-decoration:none}
+.media img{display:block;user-select:none;-webkit-user-drag:none}
+.media.cover img{width:100%;height:100%;object-fit:cover}
+
+.media.row .inner{position:absolute;inset:8% 6%;display:flex;align-items:center;justify-content:center;gap:4%}
+.media.row img{height:100%;width:auto;min-width:0;object-fit:contain;border-radius:18px}
+.media.row.squares img{height:auto;width:30%;border-radius:20px}
+.media.video{background:#111114}
+.media.clip{background:#1d3577}
+.media.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}   
+.media.video .vbg,figure.vid .vbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.media.video video,.stage figure.vid video,.part figure.vid video{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;max-height:none;
+  transform:translateX(-50%);display:block;border-radius:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+figure.vid{padding:0;overflow:hidden}
+.part figure.vid{position:relative}
+@media (max-width:767px){ .media.video video{left:auto;right:4%;transform:none} .project .media.video .media-cap{right:34%;padding-right:0} }
+
+@media (min-width:768px){ .media.video video{height:150%;top:3%;   
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 5%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 5%);
+    mask-composite:intersect}   
+  .project .media.video video{left:auto;right:4%;transform:none}
+  .project .media.video .media-cap{right:56%;padding-right:0} }   
+.media.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:#101012;border:1px dashed rgba(255,255,255,.26);box-shadow:none;color:var(--text-dim);font-size:var(--fs-s)}
+.card{position:relative;z-index:1;width:var(--card-w);padding:calc(var(--r-media) + 24px) 40px 36px;margin-top:calc(var(--r-media) * -1);
+  border-radius:0 0 var(--r-card) var(--r-card);text-align:center;
+  background:var(--glass-strong);border:1px solid var(--glass-line);border-top:0;
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%)}
+.card .num{font-size:var(--fs-xs);color:var(--text-dim);font-variant-numeric:tabular-nums}
+.card h2{margin-top:6px;font:500 var(--fs-l)/1.25 var(--font-display);letter-spacing:-.01em}
+.card p{margin:16px auto 0;max-width:440px;font-size:var(--fs-s);line-height:1.5;color:var(--text-dim)}
+.cta{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.12);color:var(--text);text-decoration:none;font:500 var(--fs-s) var(--font)}
+.cta:hover{background:rgba(255,255,255,.2)}
+@media (max-width:767px){
+  .card{padding:calc(var(--r-media) + 18px) 20px 28px}
+  .card h2{font-size:var(--fs-m)}
+  .media.row img{border-radius:10px}
+  .media.row.squares img{border-radius:12px}
+}
+
+
+:root{--fs-display:96px}                          
+@media (max-width:1100px){ :root{--fs-display:72px} }
+@media (max-width:767px){ :root{--fs-display:40px} }
+body.is-case main, body.is-case .steps{display:none}
+#case{position:relative;z-index:1;padding:150px 16px 120px;display:flex;flex-direction:column;align-items:center}
+#case[hidden]{display:none}
+
+.case-title{position:relative;z-index:0;max-width:calc(100vw - 32px);text-align:center;text-wrap:balance;outline:none;
+  font:600 var(--fs-display)/1 var(--font-display);letter-spacing:-.035em;
+  margin-bottom:calc(var(--fs-display) * -.3)}
+
+.case-title span{background:linear-gradient(180deg,#fff 0%,#fff 38%,rgba(255,255,255,.12) 82%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.case-col{position:relative;z-index:1;width:min(560px,100%)}   
+.case-col .media{box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.case-text{margin-top:56px;font-size:var(--fs-l);line-height:1.4;letter-spacing:-.005em;color:var(--text-dim)}
+.case-text p + p{margin-top:1.1em}
+.case-text .w{transition:color .25s ease}
+.case-text .w.read{color:var(--text)}
+.case-actions{margin-top:72px;display:flex;align-items:center;justify-content:center;gap:8px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:var(--text);text-decoration:none;font-size:var(--fs-m)}
+.back:hover{color:var(--text-dim)}
+.case-actions .pill{height:48px;padding:0 22px;font-size:var(--fs-m)}
+.back:focus-visible,.case-actions .pill:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+.case-back{display:none}
+body.is-case .case-back{position:fixed;top:96px;left:32px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 0;
+  border-radius:var(--r-step);color:var(--text);text-decoration:none;font-size:var(--fs-s)}
+.case-back:hover{color:var(--text-dim)}
+.case-back:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media (max-width:767px){ body.is-case .case-back{top:72px;left:16px} #case{padding-top:132px!important} }
+
+
+@media (max-width:767px){ body.is-case header::before{bottom:-72px;background:linear-gradient(var(--bg) 0%,rgba(5,5,6,.9) 72%,transparent)} }
+
+.blob{transition:--c .8s ease,left .8s ease,top .8s ease,width .8s ease,height .8s ease,opacity .8s ease}
+body.is-case .blob.b2{left:-10%;top:46%;width:120%;height:360px;opacity:.3}
+body.is-case .blob.b1,body.is-case .blob.b3{opacity:.08}
+@media (max-width:767px){ .case-text{font-size:var(--fs-m);margin-top:40px} #case{padding-top:110px} }
+
+
+.split{position:relative;z-index:1;width:min(1120px,100%);margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.stage{position:sticky;top:156px;height:calc(100svh - 196px);border-radius:var(--r-media);overflow:hidden;background:#111114;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.stage figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:7%;
+  opacity:0;transition:opacity .45s ease}
+.stage figure.on{opacity:1}
+.stage img,.part figure img,.stage video,.part figure video{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;display:block}
+.part figure video{height:100%;width:auto}
+.stage .ph,.part .ph{width:100%;height:100%;border:1px dashed rgba(255,255,255,.26);border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:var(--fs-s)}
+.parts{display:flex;flex-direction:column}
+
+.parts > .lead{margin-top:0}
+.parts,.stage{will-change:transform}
+.part{min-height:80svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.part .num,.lead > .num{font-size:var(--fs-xs);color:var(--text-dim);font-variant-numeric:tabular-nums}
+.lead > .num{margin-bottom:12px}
+.lead > .num:not(:first-child){margin-top:48px}
+
+.case-text .case-q{font:500 var(--fs-xl)/1.25 var(--font-display);letter-spacing:-.015em}
+.case-text .num + .case-q{margin-top:0}
+.case-text .case-q + p{margin-top:1.4em}
+.part .case-text .case-q{margin-bottom:.2em}
+
+.case-facts{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.case-facts dt{font-size:var(--fs-xs);color:var(--text-dim)}
+.case-facts dd{margin:4px 0 0;font-size:var(--fs-s);line-height:1.4;color:var(--text)}
+.gap{border:1px dashed rgba(255,255,255,.26);border-radius:24px;padding:14px 20px;font-size:var(--fs-s);line-height:1.45;color:var(--text-dim)}
+.gap b{display:block;margin-bottom:4px;font-weight:500;color:var(--text)}
+.case-col > .gap{margin-top:20px}
+.case-sub{margin-top:32px;text-align:center;text-wrap:balance;font:500 var(--fs-m)/1.35 var(--font-display);letter-spacing:-.01em;color:var(--text)}   
+@media (max-width:767px){ .case-facts{gap:16px 20px} }
+.part h2{margin-top:8px;font:500 var(--fs-xl)/1.2 var(--font-display);letter-spacing:-.015em}
+.part .case-text{margin-top:20px;font-size:var(--fs-m);line-height:1.5}
+.part figure{display:none;margin:0 0 24px;border-radius:var(--r-media);background:#111114;padding:6%;height:min(60svh,480px);align-items:center;justify-content:center}
+.part figure img{max-height:100%;width:auto}
+.part figure .ph{height:100%}
+.split + .case-actions{margin-top:96px}
+@media (max-width:899px){
+  .split{grid-template-columns:1fr;gap:0;margin-top:40px;width:min(560px,100%)}
+  .stage{display:none}
+  .part{min-height:0;padding:0 0 64px}
+  .part figure{display:flex}
+}
+@media (prefers-reduced-motion:reduce){ .stage figure{transition:none} }
+
+.stage figure:has(figcaption),.part figure:has(figcaption){flex-direction:column;gap:12px}
+.stage figure:has(figcaption) img,.part figure:has(figcaption) img{max-height:calc(100% - 32px)}
+figcaption{font-size:var(--fs-xs);line-height:1.4;color:var(--text-dim);text-align:center}
+
+.gallery{position:relative;z-index:1;width:min(1120px,100%);columns:3 300px;column-gap:24px}
+.gallery.few{columns:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.gallery.few .work{width:min(360px,100%)}
+.work{break-inside:avoid;margin:0 0 40px}
+.gallery.few .work{margin:0}
+.work .tile{border-radius:var(--r-media);overflow:hidden;background:#111114;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.work .tile img,.work .tile video{display:block;width:100%;height:auto}
+.work figcaption{margin-top:14px;text-align:left}
+.work figcaption b{display:block;font-weight:500;font-size:var(--fs-s);color:var(--text)}
+.work figcaption span{display:block;margin-top:2px}
+.gallery + .case-actions{margin-top:96px}
+@media (max-width:767px){ .gallery{columns:2 160px;column-gap:16px} .work{margin-bottom:28px} }
+
+body.editing .case-text,body.editing .case-text .w{color:var(--text)}
+body.editing [data-src]{border-radius:8px;outline:1px dashed rgba(255,255,255,.18);outline-offset:6px;cursor:text}
+body.editing .gap [data-src]{display:block;margin-top:6px}
+body.editing [data-src]:hover{outline-color:rgba(255,255,255,.4)}
+body.editing [data-src]:focus{outline:1.5px solid var(--text)}
+#editToggle{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--pill-bg);color:var(--pill-text);font:500 14px var(--font);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#editToggle:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+#editToast{position:fixed;left:24px;bottom:24px;z-index:50;padding:10px 16px;border-radius:12px;background:rgba(40,40,44,.95);color:var(--text);
+  font-size:var(--fs-s);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;max-width:min(420px,calc(100vw - 48px))}
+#editToast.on{opacity:1;transform:none}
+#editToast.bad{background:#5a1f22}
+
+.web{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+.stage figure.web-fig{padding:4%}
+.web svg{display:block;width:100%;max-width:560px;height:auto;overflow:visible}
+.web .axis{font-size:15px;fill:var(--text-dim)}
+.web .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--text-dim)}
+.web .legend li{display:flex;align-items:center;gap:8px}
+.web .legend i{width:16px;height:0;border-top:2px solid}
+.web .legend i.me{height:10px;border:1.5px solid #7fb4ff;border-radius:3px;background:rgba(66,139,249,.45)}
+.web .profile{transform-box:view-box;transform-origin:240px 186px;transform:scale(.001);transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s}
+.stage figure.on .web .profile,.part .web .profile,.media .web .profile{transform:none}
+
+.media.web{background:#111114;--lg:48px}
+.media.web .web{position:absolute;inset:5% 4% 4%;display:block;width:auto}   
+.media.web svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--lg));max-width:none}
+.media.web .legend{position:absolute;left:0;right:0;bottom:0;gap:4px 14px;font-size:12px}
+
+@media (max-width:767px){ .media.web{aspect-ratio:1/1;--lg:92px} .media.web .web{inset:5% 5% 4%} .media.web .axis{font-size:17px}
+  .media.web .legend{flex-direction:column;align-items:center;gap:3px;font-size:12px} }
+@media (max-width:899px){ .web .axis{font-size:20px} .part figure.web-fig{padding:6% 4%;height:auto;min-height:0} }
+@media (prefers-reduced-motion:reduce){ .web .profile{transition:none;transform:none} }
+@media (prefers-reduced-motion:reduce){ .case-text .w{transition:none} ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important} }
+::view-transition-group(case-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<header>
+  <a class="logo" href="#">Diliara Gafarova</a>
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Projects</a>
+    <a href="about.html">About</a>
+    <a href="cv.html">CV</a>
+  </nav>
+  <div class="head-actions">
+    <button class="round" type="button" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    
+  </div>
+  
+  <a class="case-back" href="#"><svg width="8" height="14" viewBox="0 0 11.4 20" aria-hidden="true"><path d="M3.44 10l7.54-7.56a1.43 1.43 0 0 0-2.01-2.02L.42 8.99a1.43 1.43 0 0 0 0 2.02l8.55 8.57a1.43 1.43 0 0 0 2.01-2.02L3.44 10z" fill="currentColor"/></svg>All projects</a>
+</header>
+
+<aside class="steps" aria-label="Projects">
+  <ol id="steps"></ol>
+  <span class="label" id="stepLabel" aria-hidden="true"></span>
+</aside>
+
+<main>
+  <h1 class="sr">Diliara Gafarova, projects</h1>
+  <div id="list"></div>
+</main>
+
+<article id="case" hidden aria-labelledby="caseTitle"></article>
+
+<script type="module">
+
+
+const SPHERE_VIDEO = {video:true, src:"assets/sphere-room-video.mp4", poster:"assets/sphere-room-poster.jpg",
+  alt:"Video of the Education screen on an iPhone: the child's 3D room turns from a coding room into a design studio, the events below change with it; the room grows old, packs into a box and reassembles as a library, and the events switch to journalism and literature"};
+
+const FIGURES_VIDEO = {video:true, src:"assets/playground-figures-video.mp4", poster:"assets/playground-figures-poster.jpg",
+  alt:"Video of the My figures app on an iPhone: a turning 3D cabinet with six Hirono figures opens into the shelf; Add figures shows the Harry Potter series, a grey Albus Dumbledore is tapped and flies onto the shelf, then opens in a holographic close-up"};
+
+const GRAPH_VIDEO = {video:true, src:"assets/graph-shot.mp4", poster:"assets/graph-shot-poster.jpg",
+  alt:"Video: a skill web next to an iPhone. The student solves two tasks, each correct answer sends +25 XP into the Computation point and it grows past the school base; the calculator unlocks; a hidden skill card flips into Functions & graphs and a new point appears on that axis near the centre; the screen scrolls to the courses where the skill is met. Ends with: Level up your math skills"};
+
+const DUMP_VIDEO = {video:true, src:"assets/playground-dump-video.mp4", poster:"assets/playground-dump-poster.jpg",
+  alt:"Video of the Month Dump prototype on an iPhone: photos of October fly together into a dump of stickers and stamps; the Outfits chip swaps them for outfit photos, then Matcha for matcha drinks"};
+const reduceVideo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function makeVideo(m){
+  const v = document.createElement("video");
+  v.src = m.src; v.poster = m.poster; v.muted = true; v.loop = true; v.playsInline = true;
+  v.preload = "metadata"; v.setAttribute("aria-label", m.alt);
+  if (!reduceVideo){
+    new IntersectionObserver(es => es.forEach(e => {
+      const hidden = v.closest(".stage figure:not(.on)");
+      e.isIntersecting && !hidden ? v.play().catch(() => {}) : v.pause();
+    }), {threshold:.25}).observe(v);
+  }
+  return v;
+}
+
+function videoBackdrop(v){
+  const bg = document.createElement("canvas"); bg.width = 1; bg.height = 32; bg.className = "vbg"; bg.setAttribute("aria-hidden", "true");
+  const g = bg.getContext("2d");
+  const paint = () => { if (v.readyState >= 2) g.drawImage(v, 0, 0, 6, v.videoHeight, 0, 0, 1, 32); };
+  const loop = () => { paint(); if (!v.paused) requestAnimationFrame(loop); };
+  v.addEventListener("loadeddata", paint); v.addEventListener("play", loop); v.addEventListener("seeked", paint);
+  return bg;
+}
+const PROJECTS = [
+  {id:"graph",  name:"Competency Graph",      color:"var(--tag-graph)",
+   media:{kind:"clip", ...GRAPH_VIDEO}},   
+  {id:"chislo-t", name:"Chislo-T",         color:"var(--tag-chislo)",
+   
+   media:{kind:"row", imgs:[["assets/chislo-en-task.png","Task screen: a theory graph, the question \"What is the diameter of a circle?\" with a wrong answer marked, and a Try again button"],["assets/chislo-en-home.png","Home screen: Practice card \"You're on task 6 of 18\", textbooks and courses filtered by Exam, Math, Physics"]]}},
+  
+  {id:"theory", name:"Theory in Chislo-T",   color:"var(--tag-chislo)",   
+   media:{kind:"row", imgs:[["assets/theory-try.png","Lesson start: \"Try to answer\" before any theory, the question \"What is the diameter of a circle?\" with three options"],["assets/theory-wrong.png","Wrong answer marked in red, a hint link and a Try again button"]]}},
+  {id:"70-20-10", name:"70-20-10",        color:"var(--tag-other)",   
+   
+   media:{kind:"cover", pos:"top", img:"assets/7020-en-sprint.png", alt:"Growth hub: goal progress from grade 14 to grade 15, the Learning by doing block at 65% of the 70% target, Learning from others at 11% of 20%, and a card \"New sprint: time to adjust your goals!\""}},
+  {id:"sphere", name:"Education Sphere", color:"var(--tag-sphere)",
+   
+   media:{kind:"video", ...SPHERE_VIDEO}},
+  
+  {id:"playground", name:"Playground", color:"var(--tag-other)",  
+   
+   media:{kind:"video", ...FIGURES_VIDEO},
+   
+   gallery:[
+     {video:FIGURES_VIDEO,   
+      title:"My figures", note:"An iOS app for my Hirono figure collection"},
+     
+     {video:DUMP_VIDEO, title:"Month Dump", note:"A prototype: AI picks the best photos of a month and cuts them into stickers"}]},
+];
+
+const list = document.getElementById("list");
+const stepsEl = document.getElementById("steps");
+const label = document.getElementById("stepLabel");
+const pad = n => String(n).padStart(2,"0");
+
+
+function buildMedia(p, tag){
+  const m = p.media;
+  const media = document.createElement(tag);
+  media.className = "media " + m.kind;
+  if (m.kind === "cover"){
+    const img = new Image(); img.src = m.img; img.alt = m.alt; img.decoding = "async"; img.draggable = false;
+    if (m.pos) img.style.objectPosition = m.pos;   
+    media.append(img);
+  } else if (m.kind === "video"){
+    
+    const v = makeVideo(m);
+    media.append(videoBackdrop(v), v);
+  } else if (m.kind === "clip"){
+    media.append(makeVideo(m));   
+  } else if (m.kind === "web"){
+    media.append(skillWeb());
+  } else if (m.kind.startsWith("row")){
+    const inner = document.createElement("span"); inner.className = "inner";
+    for (const [src, alt] of m.imgs){ const img = new Image(); img.src = src; img.alt = alt; img.decoding = "async"; img.draggable = false; inner.append(img); }
+    media.append(inner);
+  } else {
+    media.append(m.text);
+  }
+  return media;
+}
+
+PROJECTS.forEach((p, k) => {
+  const sec = document.createElement("section");
+  sec.className = "project"; sec.id = p.id; sec.style.zIndex = PROJECTS.length - k;
+  sec.setAttribute("aria-labelledby", "h-" + p.id);
+
+  const media = buildMedia(p, "a");
+  media.href = "#case-" + p.id;
+
+  
+  const cap = document.createElement("div"); cap.className = "media-cap";
+  const h = document.createElement("h2");
+  h.className = "media-title"; h.id = "h-" + p.id; h.textContent = p.name;
+  cap.append(h); media.append(cap);
+
+  sec.append(media);
+  list.append(sec);
+
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.className = "step"; b.type = "button";
+  b.setAttribute("aria-label", `${k+1}. ${p.name}`);
+  b.innerHTML = `<span class="n">${k+1}</span><span class="dot"></span>`;
+  b.addEventListener("click", () => media.scrollIntoView({block:"center"}));
+  li.append(b); stepsEl.append(li);
+});
+
+
+const buttons = [...stepsEl.querySelectorAll(".step")];
+const sections = [...list.children];
+function setActive(k){
+  buttons.forEach((b,i) => { if (i === k) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current"); });
+  const p = PROJECTS[k];
+  label.textContent = p.name;
+  const btn = buttons[k];
+  label.style.transform = `translateY(${btn.offsetTop + btn.offsetHeight/2 - label.offsetHeight/2}px)`;
+  document.documentElement.style.setProperty("--glow", p.color);
+}
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastInput = "pointer";
+addEventListener("pointerdown", () => { lastInput = "pointer"; }, {capture:true});
+addEventListener("keydown", () => { lastInput = "key"; }, {capture:true});
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const photos = sections.map(s => s.querySelector(".media"));
+let current = -1, ticking = false;
+function onScroll(){
+  ticking = false;
+  if (document.body.classList.contains("is-case")){ updateReading(); return; }
+  const vh = innerHeight, mid = vh / 2;
+  let best = 0, bestDist = Infinity;
+  sections.forEach((sec, k) => {
+    
+    const photoMid = sec.offsetTop + sec.offsetParent.offsetTop + photos[k].offsetHeight / 2 - scrollY;
+    const d = (photoMid - mid) / vh;               
+    if (Math.abs(d) < bestDist){ bestDist = Math.abs(d); best = k; }
+    if (reduceMotion){ sec.style.transform = ""; sec.style.opacity = ""; sec.style.visibility = ""; return; }
+    let scale, opacity;
+    const HOLD = .1;                               
+    if (d >= 0){ const t = clamp01((d - HOLD) / .6); scale = 1 - .14 * t; opacity = 1 - .5 * t; }
+    else       { const t = clamp01((-d - HOLD) / .45); scale = 1 - .06 * t; opacity = 1 - t; }
+    sec.style.transform = `scale(${scale.toFixed(4)})`;
+    sec.style.opacity = opacity.toFixed(3);
+    sec.style.visibility = opacity < .02 ? "hidden" : "";
+  });
+  if (best !== current){ current = best; setActive(best); }
+}
+addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+addEventListener("resize", onScroll);
+
+list.addEventListener("focusin", e => {
+  const sec = e.target.closest(".project");
+  if (sec && sections.indexOf(sec) !== current) sec.querySelector(".media").scrollIntoView({block:"center"});
+});
+
+
+const caseEl = document.getElementById("case");
+
+const CASE_TEXT = [
+  "[Case text. Diliara writes it. Lines the reader has already scrolled past turn bright, the rest stay gray, so it is clear where they are in the story.]",
+  "[Second paragraph of the case.]",
+];
+
+const PART_TEXT = "[Text of this part of the case. Diliara writes it.]";
+
+
+const DRAFT = {
+  "graph": {
+    lang: "en",
+    facts: [
+      ["Role", "Author of the concept and the research"],
+      ["With", "School teachers and university professors (weekly meetings), a researcher, methodologists"],
+      ["When", "November 2025"],
+      ["Status", "Concept, my own work beyond my job duties"],
+    ],
+    sub: "An AI product that uses competency graphs and scaffolding to personalize learning",
+    intro: [
+      {q:"“A sixth grader won't solve problems on percentages, not because he doesn't know how to solve them, but because he doesn't know how to count.”"},
+      "That's what a teacher at an interview told us. The same rule works for a child who uses a calculator while he still doesn't know how to count, and for a child who uses AI without learning to reason. But when the needed skill is mastered, all these instruments can help the child go further.",
+      "After Chislo-T I initiated the second round of research: I asked a researcher to help me, and we conducted 16 interviews and a quantitative survey of 300 product users. A problem deeper than age emerged: even among peers knowledge differs too much, and it's not always about the explanation.",
+      "To understand what else it was about, every week alongside my job I met with one or two teachers and lecturers of higher mathematics. From this research grew my own work, the competency graph. The concept and mockups in Figma I made myself, beyond my job duties.",
+      {label:"Question"},
+      {q:"How can a platform see which skills a child already has and strengthen the missing ones without stopping the new topic?"},
+    ],
+    parts: [
+      {img:"assets/graph-cover.jpg", alt:"Skill cards: algebra, computational intuition, data analysis, spatial thinking",
+       label:"Idea", h:"The student as a set of skills",
+       p:["Every subject breaks down into 5-7 shared skills, shown as a web. For math these can be computation, logic, modeling, functions and analysis, and abstraction; physics has its own web.",
+          "The rings of the web show the level: school base (grades 6-9), the national exam (grades 10-11) and higher math. The web shows where the student really is, whatever grade they are in."]},
+      {img:"assets/graph-en-skill.png", alt:"Skill card: arithmetic and computation, level 1 to 2, from \"Don't get it yet\" to \"Get it\"",
+       label:"Mechanics", h:"One task trains several skills",
+       p:["One task can involve several skills. AI estimates how much each skill is used in a task and adjusts which tasks come next. So even when a child chooses to focus on a particular task, the platform can still strengthen missing knowledge from another topic."]},
+      {img:"assets/graph-en-drill.png", alt:"Short practice on computation: three quick tasks without a calculator, 0.1 × 350",
+       label:"Adaptation", h:"The platform finds weak skills on its own",
+       p:["AI remembers which tasks take the student longer, looks at the skills they involve, and recalculates the levels. A weak skill shows up in errors the student keeps making on the same principle. The platform strengthens skills that fall below the threshold.",
+          "Grade can't be the guide here: two sixth graders can be completely different."]},
+      {img:"assets/graph-en-calculator.png", alt:"Unlock screen: new ability, calculator, and a new skill discovered: functions and graphs",
+       label:"Key idea", h:"A calculator that unlocks as “a new ability”",
+       p:[{q:"When should a child get tools that do the work for them: a calculator, notes, an AI helper?"},
+          "Tools unlock only once the skill they replace is mastered. Then the child's attention moves to what they can't do yet."]},
+      {img:"assets/graph-en-tasks.png", alt:"Tasks: unlock the calculator, the AI assistant and statistics by levelling skills",
+       label:"What is open", h:"How can a product tell that a skill is mastered?",
+       p:["The hardest part was to build a mastery formula. It didn't come together: there were too many inputs. The main question remained open: how can a product tell that a skill is mastered?",
+          "This is a concept and it was not tested with children."]},
+      {img:null, alt:"",
+       label:"What's next", h:"When and which tools to give a child",
+       p:["The question I keep coming back to: how can AI figure out when and which tools to give a child so that they expand and improve the ability to learn, rather than replace it."]},
+    ],
+  },
+  "chislo-t": {
+    lang: "en",
+    facts: [
+      ["Role", "Sole product designer, started as an intern; research on my own initiative"],
+      ["With", "Two engineers on the MVP; later a marketer, a methodologist and an analyst"],
+      ["When", "June 2024 to 2025, released December 2024"],
+      ["Status", "Launched in the T-Bank app; 52,000 MAU and 10,000 DAU in the first 11 months; finalist of Glory 2025"],
+    ],
+    sub: "A learning product for children. After the launch there were a lot of adults",
+    intro: [
+      "A free math and physics trainer inside the T-Bank app. It was an MVP that I built as an intern with two engineers in three months. There was no PM, so the product and research about children's experience and their motivation were my responsibility.",
+      "We intended Chislo-T for people of any age, but after the launch there were a lot of adults. Children got stuck: the course was a map of 22 levels, and a 10th grader who needed exam tasks had to pass every level in order.",
+      {label:"Question"},
+      {q:"Why did adults come, and not children?"},
+      "There was no time set aside for research. To understand why, on my own initiative I conducted 10 interviews with children after work.",
+    ],
+    parts: [
+      {img:"assets/chislo-correct.png", alt:"Correct answer screen with one star",
+       label:"Start", h:"An MVP in three months",
+       p:["In three months we built a trainer with gamification and short lessons. Two correct answers in a task opened the next step, and difficulty adjusted to the last five tasks."]},
+      {img:"assets/chislo-stand.jpg", alt:"Chislo-T stand at a festival: people solving tasks on their phones inside an inflatable tent",
+       label:"What I heard", h:"Children need preparation for specific exams",
+       p:["Several children asked for the same thing: skip topics they already know or have not covered yet, and go straight to the exam tasks they fail. Adults came to remember school and train the brain."]},
+      {img:"assets/chislo-research-after-work.jpg", alt:"Laptop in a café in the evening, a Figma board with sticky notes: segmentation after the research",
+       cap:"Making research after work",
+       label:"What changed", h:"We repositioned the product",
+       p:["We split the course into separate exam tasks, and in February 2025 we added exam and physics courses. Children came, and our DAU grew by 20%."]},
+      {img:"assets/chislo-wrong.png", alt:"Wrong answer screen",
+       label:"Theory", h:"+155% to progression between levels",
+       p:["Theory had the lowest step-through rate. Together with simplified material, a new way to give theory, where first the child acts and receives the explanation afterwards, gave +155% to progression between levels. Video instead of text gave nothing, and we dropped it."]},
+      {img:"assets/chislo-glory.jpg", alt:"Glory poster in the office: \"This is Diliara\", the first educational product in the T-Bank app",
+       label:"What came of it", h:"The first educational product in the T-Bank app",
+       p:["Chislo-T became a finalist of Glory, T-Bank's annual product award. On the poster the company wrote that thanks to me and the team the T-Bank app got its first educational product.",
+          "All our metrics were product metrics. Progression shows that a child went further, not that they learned. From these interviews grew my next project, the competency graph."]},
+      {img:null, alt:"",
+       label:"What it gave me", h:"A laboratory",
+       p:["While working on this product I understood what I like: researching together with others, understanding how things work, testing and discussing. For me this product was a laboratory, with a lot of tests, comparisons and interviews, and it led me to the research on competencies."]},
+    ],
+  },
+  "theory": {
+    lang: "en",
+    facts: [
+      ["Role", "Product designer: research, concept, mockups"],
+      ["With", "An analyst (reports and the A/B test); a professor of higher mathematics"],
+      ["Product", "Chislo-T, a math trainer in the T-Bank app"],
+      ["Result", "A/B test: +155% to progression between levels; video gave nothing"],
+    ],
+    sub: "First the child acts, and receives the explanation afterwards",
+    intro: [
+      "The analyst's reports and the interviews agreed: everything comes down to the learning material. How a child takes in theory decides their whole way through the product, and theory had the lowest step-through rate between levels.",
+      "Theory came in the usual order: text first, practice later. The explanation came before the child had a question, and the text was easy to scroll past.",
+      {label:"Question"},
+      {q:"How do we make a child read and understand theory instead of scrolling past it?"},
+    ],
+    parts: [
+      {img:"assets/theory-text.png", alt:"Theory screen: a formula, a hand-drawn graph and a long paragraph of text, then a Next button",
+       label:"First idea", h:"Micro-actions left the child passive",
+       p:["My first idea was micro-actions. But it was still passive: the child got the information first and only then did something with it."]},
+      {img:"assets/theory-try.png", alt:"Lesson start: \"Try to answer\" before any theory, the question \"What is the diameter of a circle?\" with three options",
+       label:"Approach", h:"First the child acts",
+       p:["Every week, alongside my job, I met with teachers and lecturers of higher mathematics. A professor noted that exactly this way they teach olympiad mathematics: first the child acts, and receives the explanation afterwards.",
+          "Learning starts not with reading but with your own attempt, and the child looks at the explanation with their own answer in mind."]},
+      {img:"assets/theory-wrong.png", alt:"Wrong answer marked in red, a hint link and a Try again button",
+       label:"Disagreement", h:"What the share of correct answers measures",
+       p:["The analyst was against it: he believed that if a child keeps giving correct first answers, his motivation to learn will be higher.",
+          "I objected that the percentage of correct answers measures test performance, not whether the child will stay. Two minutes later a child doesn't remember where they answered right. Adaptive learning matters more: how much to make the material harder along the way."]},
+      {img:"assets/theory-hint.png", alt:"Hint sheet after a wrong answer: a triangle character and the hint text, with an OK button",
+       label:"Solution", h:"The answer starts the explanation",
+       p:["A lesson starts with “Try to answer”. Any answer starts the explanation: after a mistake the child gets a hint and tries again, after a second mistake sees the right answer and can open the solution."]},
+      {img:"assets/theory-solution.png", alt:"Solution sheet: a probability task explained step by step, with a Got it button",
+       label:"A/B test", h:"+155% to progression between levels",
+       p:["We tested the approach with an A/B test: together with simplified material it gave +155% to progression between levels and went into development. Video instead of text on three tasks gave nothing, and we dropped it."]},
+      {img:"assets/theory-correct.png", alt:"Correct answer marked in green after a retry, with a See solution link and a Next button",
+       label:"What is open", h:"Children went further, but did they learn?",
+       p:["Progression between levels is still a product metric. It does not show that a child understood the topic and will solve such a task a month later. This question led me to the competency graph."]},
+    ],
+  },
+  "70-20-10": {
+    lang: "en",
+    facts: [
+      ["Role", "Product designer, author of the UX concept"],
+      ["For", "T-Bank's internal learning platform for employees"],
+      ["When", "May 2025"],
+      ["Status", "Selected as the foundation for a new platform"],
+    ],
+    sub: "A UX concept of employee development built on the 70:20:10 model",
+    intro: [
+      "The 70:20:10 model says that people learn about 70% by doing, 20% from others and 10% from courses. I had a week to make a UX concept of employee development built on it.",
+      "The concept was selected as the foundation for a new platform.",
+    ],
+    parts: [
+      {img:"assets/7020-en-sprint.png", alt:"Growth hub: goal progress from grade 14 to grade 15, Learning by doing at 65% of the 70% target, Learning from others at 11% of 20%, and a card \"New sprint: time to adjust your goals!\"",
+       label:"Growth hub", h:"Progress toward the next grade",
+       p:["An employee sees their goal and how much they have learned by doing, from others and from courses, compared with the 70, 20 and 10 targets. Goals are set in sprints."]},
+      {img:"assets/7020-en-promotion.png", alt:"Growth hub: \"Promotion is close, you may be ready\" with Book a 1:1 with manager and Apply for promotion buttons, and a secret badge for a grade promotion",
+       label:"Promotion", h:"From learning to the next grade",
+       p:["When all goals are met, the hub says that promotion is close: the employee can book a 1:1 with their manager or apply for a grade promotion. A secret badge waits for the promotion."]},
+    ],
+  },
+  "sphere": {
+    lang: "en",
+    facts: [
+      ["Role", "Concept designer: flows, screens, the room system"],
+      ["With", "A product manager and an analyst"],
+      ["When", "March to May 2026"],
+      ["Status", "Concept for the T-Bank app, closed together with projects that did not earn money yet"],
+    ],
+    sub: "Free learning opportunities for teenagers, gathered around a room that changes with their interests",
+    intro: [
+      "There are many free learning opportunities: olympiads, grants, courses, summer schools, open days. But most teenagers don't know about them. They are scattered across sites and channels, each with its own deadline, and mostly the ones who hear about them are those whose teachers, parents or tutors tell them.",
+      "It hits hardest teenagers from families without university experience, from schools without strong teachers and from towns without tutors.",
+      {label:"Question"},
+      {q:"How do we make free opportunities visible to a teenager so that they recognize themselves in them?"},
+      "Education Sphere was a section of the T-Bank app for clients aged 14-18. We made it as three people: a product manager, an analyst and me as the designer.",
+    ],
+    parts: [
+      {img:SPHERE_VIDEO, alt:SPHERE_VIDEO.alt,
+       label:"Approach", h:"One place for free opportunities, picked by interests",
+       p:["The Sphere gathers grants, olympiads, program applications, internships, mock exams and summer schools into one feed. The teenager's profile filters it, but all events are always one tap away.",
+          "On top there is one card with the nearest action: an event with a deadline in the next one or two weeks, or progress in the math trainer."]},
+      {img:SPHERE_VIDEO, alt:SPHERE_VIDEO.alt,
+       label:"Mechanics", h:"A room that changes with interests",
+       p:["A teenager sees their interests not as a list but as their own 3D room. After a short animated survey the room assembles for their direction: IT and engineering, humanities, or natural sciences. The events in the feed depend on the room.",
+          "The room has four states: empty, with boxes, open, and needing an update when it grows old or interests change. To avoid drawing each room whole, I broke it into layers: four zones, the direction of light, and objects with shadows."]},
+      {img:SPHERE_VIDEO, alt:SPHERE_VIDEO.alt,
+       label:"Main idea", h:"A tool for growth, not entertainment",
+       p:["We chose not to add entertainment. A teenager won't come to a bank for fun: they have TikTok, YouTube and games. They come only for what helps them become someone: prepare for an exam, choose a path, find an olympiad or a grant."]},
+      {img:SPHERE_VIDEO, alt:SPHERE_VIDEO.alt,
+       label:"What is open", h:"Closed before testing",
+       p:["The Sphere was closed together with other projects that did not earn money yet, so we don't know whether teenagers started to find and use free opportunities more often."]},
+    ],
+  },
+};
+
+const PARTS = {
+  "graph": [["assets/graph-web.png","Skill web with school, exam and university rings"],
+            ["assets/graph-skill.png","Skill card: arithmetic, level from \"no idea\" to \"I understand\""],
+            ["assets/graph-tasks.png","Tasks: unlock calculator, AI helper and statistics by levelling skills"],
+            ["assets/graph-calculator.png","Unlock screen: new ability, calculator"],
+            ["assets/graph-result.png","Practice result: 12 of 15 with AI summary"]],
+  "chislo-t": [["assets/chislo-correct.png","Correct answer screen with one star"],
+               ["assets/chislo-wrong.png","Wrong answer screen"]],
+  
+  "sphere": [[SPHERE_VIDEO, SPHERE_VIDEO.alt], [SPHERE_VIDEO, SPHERE_VIDEO.alt], [SPHERE_VIDEO, SPHERE_VIDEO.alt]],
+};
+let homeScroll = 0, openId = null, words = [], parts = [], frames = [], activePart = -1, shift = null;
+
+
+
+for (const [id, d] of Object.entries(DRAFT)){
+  const cap = document.querySelector(`#${CSS.escape(id)} .media-cap`);
+  if (cap && d.sub){ const sp = document.createElement("p"); sp.className = "media-sub"; sp.textContent = d.sub; cap.append(sp); }
+}
+function para(text){
+  if (text && text.label){ const n = document.createElement("div"); n.className = "num"; n.textContent = text.label; return n; }
+  const el = document.createElement("p");
+  if (text && text.q){ el.className = "case-q"; el.dataset.src = text.q; wordsInto(el, text.q); return el; }
+  if (typeof text === "object"){
+    el.className = "gap"; el.lang = "ru";   
+    const b = document.createElement("b"); b.textContent = "Нужно от тебя";
+    const t = document.createElement("span"); t.textContent = text.gap; t.dataset.src = text.gap;
+    el.append(b, t);
+  } else { el.dataset.src = text; wordsInto(el, text); }
+  return el;
+}
+function wordsInto(el, text){
+  text.split(" ").forEach((w, i) => {
+    if (i) el.append(" ");
+    const s = document.createElement("span"); s.className = "w"; s.textContent = w; el.append(s);
+  });
+}
+
+function skillWeb(){
+  const AX = ["Computation", "Logic", "Modeling", "Functions & analysis", "Abstraction"];
+  const CX = 240, CY = 186, R = 148, RR = [0, .46, .74, 1];
+  const rad = v => { const i = Math.min(2, Math.floor(v)); return R * (RR[i] + (RR[i+1] - RR[i]) * (v - i)); };
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / 5;
+  const pt = (i, v, r) => { const d = r ?? rad(v); return [CX + Math.cos(ang(i)) * d, CY + Math.sin(ang(i)) * d]; };
+  const poly = vals => vals.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(",")).join(" ");
+  const ring = v => poly([v, v, v, v, v]);
+  const me = [0.62, 1.35, 1.2, 1.15, 1.1];   
+  let h = "";
+  for (let k = 1; k <= 6; k++) h += `<circle cx="${CX}" cy="${CY}" r="${(R * k / 6).toFixed(1)}" fill="none" stroke="rgba(255,255,255,.07)"/>`;
+  for (let i = 0; i < 5; i++){ const [x, y] = pt(i, 3); h += `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.09)"/>`; }
+  h += `<polygon points="${ring(3)}" fill="rgba(47,140,245,.10)" stroke="var(--ring-higher)" stroke-width="1.4" stroke-linejoin="round"/>`;
+  h += `<polygon points="${ring(2)}" fill="rgba(244,164,42,.07)" stroke="var(--ring-exam)" stroke-width="1.4" stroke-linejoin="round"/>`;
+  h += `<polygon points="${ring(1)}" fill="rgba(224,75,216,.10)" stroke="var(--ring-school)" stroke-width="1.4" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 5; i++){ const [x, y] = pt(i, 3); h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--ring-higher)"/>`; }
+  h += `<g class="profile"><polygon points="${poly(me)}" fill="rgba(66,139,249,.42)" stroke="#7fb4ff" stroke-width="1.8" stroke-linejoin="round"/>`;
+  me.forEach((v, i) => { const [x, y] = pt(i, v); h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#cfe2ff"/>`; });
+  h += `</g>`;
+  AX.forEach((a, i) => {
+    const [x, y] = pt(i, 0, R * 1.1);
+    const side = i === 1 ? "start" : i === 4 ? "end" : "middle";
+    const dy = i === 0 ? -8 : (i === 2 || i === 3) ? 20 : 5;
+    h += `<text class="axis" x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${side}">${a.replace("&", "&amp;")}</text>`;
+  });
+  const w = document.createElement("div"); w.className = "web";
+  w.innerHTML = `<svg viewBox="0 0 480 360" role="img" aria-label="Skill web: five shared math skills, three rings for school base, exam level and higher math. One student's profile: computation is below the school base, the other skills above it.">${h}</svg>
+    <ul class="legend">
+      <li><i style="border-color:var(--ring-school)"></i>School base · grades 6-9</li>
+      <li><i style="border-color:var(--ring-exam)"></i>Exam level · grades 10-11</li>
+      <li><i style="border-color:var(--ring-higher)"></i>Higher math · college, university</li>
+      <li><i class="me"></i>One student</li>
+    </ul>`;
+  return w;
+}
+function picture(src, alt, cap){
+  const f = document.createElement("figure");
+  if (src === "web"){ f.className = "web-fig"; f.append(skillWeb()); return f; }
+  if (src && src.video){ const v = makeVideo(src); f.className = "vid"; f.append(videoBackdrop(v), v); }
+  else if (src){ const img = new Image(); img.src = src; img.alt = alt; img.draggable = false; f.append(img); }
+  else { const d = document.createElement("div"); d.className = "ph"; d.textContent = "Image to add"; f.append(d); }
+  if (src && cap){ const c = document.createElement("figcaption"); c.textContent = cap; f.append(c); }   
+  return f;
+}
+
+
+function renderGallery(p, h){
+  const g = document.createElement("div");
+  g.className = "gallery" + (p.gallery.length < 3 ? " few" : "");
+  p.gallery.forEach((it, k) => {
+    const f = document.createElement("figure"); f.className = "work";
+    const tile = document.createElement("div"); tile.className = "tile";
+    if (k === 0) tile.id = "casePhoto";   
+    if (it.video) tile.append(makeVideo(it.video));
+    else { const img = new Image(); img.src = it.img; img.alt = it.alt; img.loading = "lazy"; img.decoding = "async"; img.draggable = false; tile.append(img); }
+    f.append(tile);
+    if (it.title){
+      const c = document.createElement("figcaption");
+      const b = document.createElement("b"); b.textContent = it.title; c.append(b);
+      if (it.note){ const s = document.createElement("span"); s.textContent = it.note; c.append(s); }
+      f.append(c);
+    }
+    g.append(f);
+  });
+  const actions = document.createElement("div"); actions.className = "case-actions";
+  actions.innerHTML = `<a class="back" href="#">All projects</a>`;
+  h.style.marginBottom = "48px";   
+  caseEl.append(h, g, actions);
+  words = []; parts = []; frames = []; activePart = -1; shift = null;
+}
+
+function renderCase(p){
+  caseEl.innerHTML = "";
+  const h = document.createElement("h1");
+  h.className = "case-title"; h.id = "caseTitle"; h.tabIndex = -1;
+  const ht = document.createElement("span"); ht.textContent = p.name; h.append(ht);
+  if (p.gallery){ renderGallery(p, h); return; }
+  const col = document.createElement("div"); col.className = "case-col";
+  const media = buildMedia(p, "div");
+  media.id = "casePhoto";
+  const text = document.createElement("div"); text.className = "case-text lead";
+  const draft = DRAFT[p.id];
+  if (draft) text.lang = draft.lang || "ru";
+  if (draft && draft.introLabel){ const n = document.createElement("div"); n.className = "num"; n.textContent = draft.introLabel; text.append(n); }
+  for (const t of (draft ? draft.intro : CASE_TEXT)) text.append(para(t));
+  col.append(media);
+  if (draft && draft.facts){
+    const dl = document.createElement("dl"); dl.className = "case-facts"; dl.lang = draft.lang || "ru";
+    for (const [k, v] of draft.facts){
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v; dd.dataset.src = v;
+      const row = document.createElement("div"); row.append(dt, dd); dl.append(row);
+    }
+    col.append(dl);
+    if (draft.factsGap){ const g = para({gap: draft.factsGap}); g.lang = "ru"; col.append(g); }
+    if (draft.sub){ const sp = document.createElement("p"); sp.className = "case-sub"; sp.textContent = draft.sub; sp.dataset.src = draft.sub; col.append(sp); }
+  }
+
+  
+  const list = draft ? draft.parts.map(x => [x.img, x.alt, x]) : (PARTS[p.id] || [[null,""],[null,""]]);
+  const split = document.createElement("div"); split.className = "split";
+  const stage = document.createElement("div"); stage.className = "stage"; stage.setAttribute("aria-hidden","true");
+  const partsEl = document.createElement("div"); partsEl.className = "parts";
+  partsEl.append(text);
+  const stageFrames = [];
+  list.forEach(([src, alt, d], k) => {
+    
+    const same = k > 0 && src && src === list[k - 1][0];
+    if (same) stageFrames.push(stageFrames[k - 1]);
+    else { const f = picture(src, alt, d && d.cap); stage.append(f); stageFrames.push(f); }
+    const part = document.createElement("section"); part.className = "part";
+    if (d) part.lang = draft.lang || "ru";
+    if (!same) part.append(picture(src, alt, d && d.cap));   
+    const num = document.createElement("div"); num.className = "num"; num.textContent = d && d.label ? `${pad(k + 1)} · ${d.label}` : pad(k + 1);
+    const h2 = document.createElement("h2"); h2.textContent = d ? d.h : "[Heading]"; if (d) h2.dataset.src = d.h;
+    const t = document.createElement("div"); t.className = "case-text";
+    for (const txt of (d ? d.p : [PART_TEXT])) t.append(para(txt));
+    part.append(num, h2, t);
+    partsEl.append(part);
+  });
+  split.append(stage, partsEl);
+
+  const actions = document.createElement("div"); actions.className = "case-actions";
+  actions.innerHTML = `<a class="back" href="#">All projects</a>`;
+  caseEl.append(h, col, split, actions);
+  words = [...caseEl.querySelectorAll(".w")];
+  parts = [...partsEl.querySelectorAll(".part")];
+  frames = stageFrames;
+  activePart = -1;
+  shift = {split, partsEl, stage, lead: text};
+  if (EDIT) enableEditing(caseEl);
+}
+
+
+const EDIT = new URLSearchParams(location.search).has("edit") && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if (EDIT) document.body.classList.add("editing");
+
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+  const b = document.createElement("button"); b.id = "editToggle"; b.type = "button";
+  b.textContent = EDIT ? "Готово" : "Править текст";
+  b.addEventListener("click", () => {   
+    const q = EDIT ? "" : "?edit";
+    location.assign(location.pathname + q + location.hash);
+  });
+  document.body.append(b);
+}
+function editToast(msg, bad){
+  let t = document.getElementById("editToast");
+  if (!t){ t = document.createElement("div"); t.id = "editToast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = msg; t.classList.toggle("bad", !!bad); t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), bad ? 6000 : 1600);
+}
+function replaceEverywhere(obj, old, nw){
+  for (const k in obj){
+    if (typeof obj[k] === "string"){ if (obj[k] === old) obj[k] = nw; }
+    else if (obj[k] && typeof obj[k] === "object") replaceEverywhere(obj[k], old, nw);
+  }
+}
+function enableEditing(root){
+  root.querySelectorAll("[data-src]").forEach(el => {
+    el.contentEditable = "plaintext-only"; el.spellcheck = true;
+    el.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); el.blur(); } });
+    el.addEventListener("blur", async () => {
+      const old = el.dataset.src, nw = el.innerText.replace(/\s+/g, " ").trim();
+      if (nw === old) return;
+      if (!nw){ el.textContent = old; editToast("Пустой абзац не сохраняю. Вернула прежний текст.", true); return; }
+      try {
+        const r = await fetch("/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({file: "index.html", old, new: nw})});
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || r.status);
+        el.dataset.src = nw; replaceEverywhere(DRAFT, old, nw); editToast("Сохранено");
+      } catch (err){
+        editToast("Не сохранилось: " + err.message + ". Скопируй текст, чтобы не потерять, и напиши мне.", true);
+      }
+    });
+  });
+}
+
+
+function updateReading(){
+  const line = innerHeight * .78;
+  for (const w of words) w.classList.toggle("read", w.getBoundingClientRect().top < line);
+  
+  let k = 0;
+  parts.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * .5) k = i; });
+  if (k !== activePart){ activePart = k; new Set(frames).forEach(f => {
+    const on = f === frames[k];
+    f.classList.toggle("on", on);
+    const v = f.querySelector("video"); if (v && !reduceVideo) on && f.offsetParent ? v.play().catch(() => {}) : v.pause();   
+  }); }
+  updateShift();
+}
+
+
+const wide = matchMedia("(min-width:900px)");
+function updateShift(){
+  if (!shift) return;
+  const {split, partsEl, stage, lead} = shift;
+  if (!wide.matches){ partsEl.style.transform = ""; stage.style.opacity = ""; stage.style.transform = ""; return; }
+  const dx = split.clientWidth / 2 - (partsEl.offsetLeft + partsEl.offsetWidth / 2);   
+  const top = lead.getBoundingClientRect().top;                                          
+  let t = reduceMotion ? 1 : clamp01((innerHeight * .7 - top) / (innerHeight * .45));
+  t = t * t * (3 - 2 * t);
+  partsEl.style.transform = t >= 1 ? "" : `translateX(${(dx * (1 - t)).toFixed(1)}px)`;
+  
+  const u = clamp01((t - .35) / .65);
+  stage.style.opacity = u.toFixed(3);
+  stage.style.transform = u >= 1 ? "" : `translateX(${(-40 * (1 - u)).toFixed(1)}px)`;
+}
+
+function openCase(p){
+  if (!openId) homeScroll = scrollY;
+  openId = p.id;
+  renderCase(p);
+  document.body.classList.add("is-case");
+  caseEl.hidden = false;
+  document.documentElement.style.setProperty("--glow", p.color);
+  document.title = p.name + " · Diliara Gafarova";
+  scrollTo({top:0, behavior:"instant"});
+  updateReading();
+  document.getElementById("caseTitle").focus({preventScroll:true});
+}
+function closeCase(){
+  const was = openId;
+  openId = null; words = []; parts = []; frames = []; activePart = -1; shift = null;
+  caseEl.hidden = true; caseEl.innerHTML = "";
+  document.body.classList.remove("is-case");
+  document.title = "Diliara Gafarova";
+  scrollTo({top:homeScroll, behavior:"instant"});
+  current = -1; onScroll();
+  
+  if (was) document.getElementById(was)?.querySelector(".media")?.focus({preventScroll:true, focusVisible: lastInput === "key"});
+}
+
+
+function swap(update){
+  let done = false;
+  const run = () => { if (!done){ done = true; update(); } };
+  const t = document.startViewTransition(run);
+  setTimeout(run, 400);
+  return t.finished.catch(() => {});
+}
+function route(animate){
+  const m = /^#case-(.+)$/.exec(location.hash);
+  const p = m && PROJECTS.find(x => x.id === m[1]);
+  if (!p && !openId) return;                       
+  if (p && p.id === openId) return;
+  const homePhoto = id => document.getElementById(id)?.querySelector(".media");
+  if (!animate || reduceMotion || !document.startViewTransition){ p ? openCase(p) : closeCase(); return; }
+  if (p){
+    const from = homePhoto(p.id); if (from) from.style.viewTransitionName = "case-photo";
+    swap(() => {
+      if (from) from.style.viewTransitionName = "";
+      openCase(p);
+      document.getElementById("casePhoto").style.viewTransitionName = "case-photo";
+    });
+  } else {
+    const was = openId;
+    const from = document.getElementById("casePhoto"); if (from) from.style.viewTransitionName = "case-photo";
+    swap(() => {
+      closeCase();
+      const to = homePhoto(was); if (to) to.style.viewTransitionName = "case-photo";
+    }).finally(() => { const to = homePhoto(was); if (to) to.style.viewTransitionName = ""; });
+  }
+}
+addEventListener("hashchange", () => route(true));
+route(false);
+onScroll();
+
+
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try {
+  const S = await import("https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm");
+  const colors = ["#050506", "#0b0b0d", "#17171a", "#c9c9cf"].map(S.getShaderColorFromString);
+  const bg = document.getElementById("bg");
+  new S.ShaderMount(bg, S.meshGradientFragmentShader, {
+    u_colors: colors, u_colorsCount: colors.length,
+    u_distortion: .85, u_swirl: .35, u_grainMixer: 0, u_grainOverlay: .12,
+    u_fit: S.ShaderFitOptions.cover, u_scale: 1, u_rotation: 0,
+    u_originX: .5, u_originY: .5, u_offsetX: 0, u_offsetY: 0, u_worldWidth: 0, u_worldHeight: 0,
+  }, undefined, reduce ? 0 : .12);
+  bg.style.background = "var(--bg)";
+} catch (err) {
+  console.warn("Shader did not load, CSS gradient stays", err);
+}
+</script>
+<script src="assets/avatar.js?v=2"></script>
+</body>
+</html>
