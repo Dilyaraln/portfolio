@@ -301,7 +301,7 @@ const GROUPS = [
   {id:"comm", name:"Community", color:"var(--c-comm)", items:[
     {from:[2024,12], to:null, title:"Volunteer designer", short:"Kamfit, community for Turkic women", org:"Kamfit, community for Turkic women in Moscow",
      note:"Identity, posters, merchandise and social channels; 167 members, four events a week.",
-     photos:[{src:"assets/about/kamfit.jpg", r:1.059}]},
+     photos:[{src:"assets/about/kamfit.jpg", r:1.059}, {src:"assets/about/kamfit-group.jpg", r:2.198}, {src:"assets/about/kamfit-stickers.jpg", r:0.943}]},
   ]},
 ];
 
@@ -419,7 +419,7 @@ const pics = SLOTS.map(([t, f], i) => {
   setPic(p, ph);
   return p;
 });
-function ratio(ph){ return Math.min(Math.max(ph.r, .5), 1.6); }
+function ratio(ph){ return Math.min(Math.max(ph.r, .5), 2.2); }
 function setPic(p, ph){ if (p.ph === ph) return; p.ph = ph; p.img.src = ph.src; p.el.style.setProperty("--a", ratio(ph)); }
 let tilt = {x: 0, y: 0}, aim = {x: 0, y: 0}, searchTimer = 0;
 function turnSphere(){ sphere.style.setProperty("--ry", (aim.y + tilt.y).toFixed(2) + "deg"); sphere.style.setProperty("--rx", (aim.x + tilt.x).toFixed(2) + "deg"); }
@@ -446,7 +446,7 @@ function showSpace(it){
     const frame = {left: pad, top: 84, right: innerWidth - pad, bottom: innerHeight - pad};
     /* any slot on the sphere can take any photo: pick the free places closest to the bar */
     const slots = pics.map(q => ({q, r: q.el.getBoundingClientRect(), a: ratio(q.ph)}));
-    const k = photos.length === 1 ? 1.6 : 1;   /* a single photo is shown larger */
+    const k = photos.length === 1 ? 1.6 : photos.length < 4 ? 1.35 : 1;   /* fewer photos are shown larger */
     let plans = [{score: 0, taken: []}];
     for (const ph of photos){
       const next = [];
