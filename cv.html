@@ -165,7 +165,7 @@ body.focus .space{opacity:1}
   transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .drift{position:absolute;transform-style:preserve-3d;animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{from{transform:rotateY(-3deg) rotateX(1deg)}to{transform:rotateY(3deg) rotateX(-1deg)}}
-.pic{position:absolute;height:var(--h);width:calc(var(--h) * var(--a));margin:calc(var(--h) / -2) 0 0 calc(var(--h) * var(--a) / -2);
+.pic{--hh:calc(var(--h) * var(--k,1));position:absolute;height:var(--hh);width:calc(var(--hh) * var(--a));margin:calc(var(--hh) / -2) 0 0 calc(var(--hh) * var(--a) / -2);
   transform:rotateY(var(--t)) rotateX(var(--f)) translateZ(calc(var(--R) * -1));backface-visibility:hidden;
   transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s ease,opacity .6s ease;filter:brightness(.32) saturate(.7);opacity:.75}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
@@ -292,7 +292,7 @@ const GROUPS = [
      note:"T-Bank annual performance rating, top 15% of staff."},
     {from:[2025,1], to:[2026,1], year:true, title:"Finalist, T-Bank Glory", short:"Finalist, T-Bank Glory", org:"T-Bank, 2025",
      note:"Annual product awards, for Chislo-T.",
-     photos:[{src:"assets/glory-wall.jpg", r:0.75}]},
+     photos:[{src:"assets/glory-diliara.jpg", r:0.812}]},
   ]},
   {id:"comm", name:"Community", color:"var(--c-comm)", items:[
     {from:[2024,12], to:null, title:"Volunteer designer", short:"Kamfit, community for Turkic women", org:"Kamfit, community for Turkic women in Moscow",
@@ -408,11 +408,15 @@ for (let row = 0, fs = [-30, -10, 10, 30]; row < fs.length; row++)
 const pics = SLOTS.map(([t, f], i) => {
   const ph = POOL[(i * 7) % POOL.length];         
   const d = document.createElement("div"); d.className = "pic";
-  d.style.cssText = `--t:${t}deg;--f:${f}deg;--a:${Math.min(Math.max(ph.r, .5), 1.6)}`;
-  const img = document.createElement("img"); img.src = ph.src; img.alt = ""; img.decoding = "async";
+  d.style.cssText = `--t:${t}deg;--f:${f}deg`;
+  const img = document.createElement("img"); img.alt = ""; img.decoding = "async";
   d.append(img); drift.append(d);
-  return {el: d, src: ph.src, t, f};
+  const p = {el: d, img, home: ph, t, f};
+  setPic(p, ph);
+  return p;
 });
+function ratio(ph){ return Math.min(Math.max(ph.r, .5), 1.6); }
+function setPic(p, ph){ if (p.ph === ph) return; p.ph = ph; p.img.src = ph.src; p.el.style.setProperty("--a", ratio(ph)); }
 let tilt = {x: 0, y: 0}, aim = {x: 0, y: 0}, searchTimer = 0;
 function turnSphere(){ sphere.style.setProperty("--ry", (aim.y + tilt.y).toFixed(2) + "deg"); sphere.style.setProperty("--rx", (aim.x + tilt.x).toFixed(2) + "deg"); }
 function showSpace(it){
@@ -422,7 +426,7 @@ function showSpace(it){
   if (!photos.length) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   
-  for (const p of pics){ p.el.className = "pic"; p.el.style.removeProperty("--md"); }
+  for (const p of pics){ p.el.className = "pic"; p.el.style.removeProperty("--md"); p.el.style.removeProperty("--k"); setPic(p, p.home); }
   sphere.style.transition = "none"; aim = {x: 0, y: 0}; turnSphere();
   
   if (!calm){ aim = {x: -6, y: 55}; turnSphere(); void sphere.offsetWidth; }
@@ -434,18 +438,28 @@ function showSpace(it){
     const pad = 12;
     const bar = openBar.getBoundingClientRect(), blockers = card.hidden ? [bar] : [card.getBoundingClientRect(), bar];
     const bx = (bar.left + bar.right) / 2, by = (bar.top + bar.bottom) / 2;
+    const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    const frame = {left: pad, top: 84, right: innerWidth - pad, bottom: innerHeight - pad};
+    /* any slot on the sphere can take any photo: pick the free places closest to the bar */
+    const slots = pics.map(q => ({q, r: q.el.getBoundingClientRect(), a: ratio(q.ph)}));
+    const k = photos.length === 1 ? 1.6 : 1;   /* a single photo is shown larger */
+    let plans = [{score: 0, taken: []}];
+    for (const ph of photos){
+      const next = [];
+      for (const s of slots){
+        const cx = (s.r.left + s.r.right) / 2, cy = (s.r.top + s.r.bottom) / 2, w = k * s.r.width * ratio(ph) / s.a, h = k * s.r.height;
+        const r = {left: cx - w / 2 - 8, right: cx + w / 2 + 8, top: cy - h / 2 - 8, bottom: cy + h / 2 + 8};
+        const area = Math.max(1, (r.right - r.left) * (r.bottom - r.top));
+        const own = blockers.reduce((sum, b) => sum + over(r, b), 0) / area * 10 + (1 - over(r, frame) / area) * 10 + Math.hypot(cx - bx, (r.top + r.bottom) / 2 - by) / 1000;
+        for (const plan of plans){
+          if (plan.taken.some(t => t.q === s.q)) continue;
+          next.push({score: plan.score + own + plan.taken.reduce((sum, t) => sum + over(r, t.r) / area, 0) * 10, taken: [...plan.taken, {q: s.q, r, ph}]});
+        }
+      }
+      plans = next.sort((x, y) => x.score - y.score).slice(0, 150);
+    }
     const chosen = new Map();
-    photos.forEach((ph, i) => {
-      const cands = pics.filter(q => q.src === ph.src && !chosen.has(q)).map(q => {
-        const r = q.el.getBoundingClientRect();
-        
-        const area = Math.max(1, r.width * r.height), over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-        const covered = [...blockers, ...chosen.values()].reduce((sum, b) => sum + over(r, b), 0) / area;
-        const vis = over(r, {left: pad, top: 84, right: innerWidth - pad, bottom: innerHeight - pad}) / area;
-        return {q, r, score: covered * 10 + (1 - vis) * 5 + Math.hypot((r.left + r.right) / 2 - bx, (r.top + r.bottom) / 2 - by) / 2000};
-      }).sort((x, y) => x.score - y.score);
-      if (cands[0]){ chosen.set(cands[0].q, cands[0].r); cands[0].q.order = i; }
-    });
+    plans[0].taken.forEach((c, i) => { setPic(c.q, c.ph); c.q.el.style.setProperty("--k", k); chosen.set(c.q, c.r); c.q.order = i; });
     for (const p of pics){
       if (chosen.has(p)){ p.el.classList.add("on"); p.el.style.setProperty("--md", (p.order * .08).toFixed(2) + "s"); }
       else p.el.classList.add("off");
