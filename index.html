@@ -306,6 +306,7 @@ body.editing [data-src]:focus{outline:1.5px solid var(--text)}
 @media (max-width:767px){ .media.web{aspect-ratio:1/1;--lg:92px} .media.web .web{inset:5% 5% 4%} .media.web .axis{font-size:17px}
   .media.web .legend{flex-direction:column;align-items:center;gap:3px;font-size:12px} }
 @media (max-width:899px){ .web .axis{font-size:20px} .part figure.web-fig{padding:6% 4%;height:auto;min-height:0} }
+@media (max-width:767px){ .part .web .axis{font-size:16px} }
 @media (prefers-reduced-motion:reduce){ .web .profile{transition:none;transform:none} }
 @media (prefers-reduced-motion:reduce){ .case-text .w{transition:none} ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important} }
 ::view-transition-group(case-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -551,7 +552,7 @@ const DRAFT = {
       {q:"How can a platform see which skills a child already has and strengthen the missing ones without stopping the new topic?"},
     ],
     parts: [
-      {img:"assets/graph-cover.jpg", alt:"Skill cards: algebra, computational intuition, data analysis, spatial thinking",
+      {img:"web", alt:"",
        label:"Idea", h:"The student as a set of skills",
        p:["Every subject breaks down into 5-7 shared skills, shown as a web. For math these can be computation, logic, modeling, functions and analysis, and abstraction; physics has its own web.",
           "The rings of the web show the level: school base (grades 6-9), the national exam (grades 10-11) and higher math. The web shows where the student really is, whatever grade they are in."]},
