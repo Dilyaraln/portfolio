@@ -308,6 +308,16 @@ body.editing [data-src]:focus{outline:1.5px solid var(--text)}
   .media.web .legend{flex-direction:column;align-items:center;gap:3px;font-size:12px} }
 @media (max-width:899px){ .web .axis{font-size:20px} .part figure.web-fig{padding:6% 4%;height:auto;min-height:0} }
 @media (max-width:767px){ .part .web .axis{font-size:16px} }
+.xp{width:100%;min-height:0;flex:1 1 auto;display:flex;justify-content:center}
+.xp svg{display:block;width:100%;height:100%;max-width:440px}
+.xp text{font-size:15px;fill:var(--text)}
+.xp .x-h{font-size:15px;font-weight:600}
+.xp .x-n{font-size:13px;fill:var(--text-dim)}
+.part figure.xp-fig{padding:24px 16px}
+.part .xp svg{height:auto}
+.stage figure.pair,.part figure.pair{gap:16px}
+.stage figure.pair img,.part figure.pair img{width:calc(50% - 8px);height:auto;min-width:0}
+.part figure.pair{height:auto;padding:24px 16px}
 @media (prefers-reduced-motion:reduce){ .web .profile{transition:none;transform:none} }
 @media (prefers-reduced-motion:reduce){ .case-text .w{transition:none} ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important} }
 ::view-transition-group(case-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -568,11 +578,11 @@ const DRAFT = {
        label:"Key idea", h:"A calculator that unlocks as “a new ability”",
        p:[{q:"When should a child get tools that do the work for them: a calculator, notes, an AI helper?"},
           "Tools unlock only once the skill they replace is mastered. Then the child's attention moves to what they can't do yet."]},
-      {img:"assets/graph-en-tasks.png", alt:"Tasks: unlock the calculator, the AI assistant and statistics by levelling skills",
+      {img:"xp", alt:"", cap:"My working board, redrawn in English",
        label:"What is open", h:"How can a product tell that a skill is mastered?",
        p:["The hardest part was to build a mastery formula. The formula didn't come together: there were too many inputs. And the main question remained open: how a product can tell or calculate that a skill is mastered.",
           "This is a concept and it was not tested with children."]},
-      {img:null, alt:"",
+      {img:"assets/graph-en-tasks.png", alt:"Tasks: unlock the calculator, the AI assistant and statistics by levelling skills",
        label:"What's next", h:"When and which tools to give a child",
        p:["The question is how AI can figure out when and which tools to give a child so that they expand and improve the ability to learn, rather than replace it.",
           "My idea is that scaffolded learning can use the whole context of a student, the level of their different skills, and close the gaps in skills that are below the needed level, and identify them through mistakes. First, I would test the hypothesis that the way AI helps should depend on the skill level of a student, not on their age, and that a competency graph can help with this."]},
@@ -595,7 +605,8 @@ const DRAFT = {
       "There was no time set aside for research. To understand why, on my own initiative I conducted 10 interviews with children after work.",
     ],
     parts: [
-      {img:"assets/chislo-correct.png", alt:"Correct answer screen with one star",
+      {img:{pair:[["assets/chislo-en-home.png","Home screen: Practice card \"You're on task 6 of 18\", textbooks and courses filtered by Exam, Math, Physics"],
+                  ["assets/chislo-en-task.png","Task screen: the question \"What is the diameter of a circle?\" with a wrong answer marked, and a Try again button"]]}, alt:"",
        label:"Start", h:"An MVP in three months",
        p:["In three months we built a trainer with gamification and short lessons. Two correct answers in a task opened the next step, and difficulty adjusted to the last five tasks."]},
       {img:"assets/chislo-stand.jpg", alt:"Chislo-T stand at a festival: people solving tasks on their phones inside an inflatable tent",
@@ -605,14 +616,12 @@ const DRAFT = {
       {img:"assets/chislo-research-after-work.jpg", alt:"Laptop in a café in the evening, a Figma board with sticky notes: segmentation after the research",
        label:"What changed", h:"We repositioned the product",
        p:["We split the course into separate exam tasks, and in February 2025 we added exam and physics courses. Children came, and our daily active users grew by 20%."]},
-      {img:"assets/chislo-wrong.png", alt:"Wrong answer screen",
-       label:"Theory", h:"+155% in progression between levels",
-       p:["Theory had the lowest step-through rate. Together with simplified material, a new way to give theory, where first the child acts and receives the explanation afterwards, gave +155% in progression between levels. Video instead of text gave nothing, and we dropped it."]},
       {img:"assets/chislo-glory.jpg", alt:"Glory poster in the office: \"This is Diliara\", the first educational product in the T-Bank app",
        label:"What came of it", h:"The first educational product in the T-Bank app",
        p:["Chislo-T became a finalist of Glory, T-Bank's annual product award. On the poster the company wrote that thanks to me and the team the T-Bank app got its first educational product.",
           "All our metrics were product metrics. Progression shows that a child went further, not that they learned. From these interviews grew my next project, the competency graph."]},
-      {img:null, alt:"",
+      {img:"assets/chislo-skills-notes.png", alt:"Two sticky notes. Skills model: five main skills in each subject, levels for each skill, harder with every level. Scoring system: the most XP for solving a task on the first try, and XP depends on how hard the task is",
+       cap:"My early notes, translated into English",
        label:"What it gave me", h:"A laboratory",
        p:["While working on this product I understood what I like: researching together with others, understanding how things work, testing and discussing. For me this product was a laboratory, with a lot of tests, comparisons and interviews, and it led me to the research on competencies."]},
     ],
@@ -718,8 +727,8 @@ const PARTS = {
             ["assets/graph-tasks.png","Tasks: unlock calculator, AI helper and statistics by levelling skills"],
             ["assets/graph-calculator.png","Unlock screen: new ability, calculator"],
             ["assets/graph-result.png","Practice result: 12 of 15 with AI summary"]],
-  "chislo-t": [["assets/chislo-correct.png","Correct answer screen with one star"],
-               ["assets/chislo-wrong.png","Wrong answer screen"]],
+  "chislo-t": [["assets/chislo-en-home.png","Home screen: textbooks and courses"],
+               ["assets/chislo-en-task.png","Task screen with a wrong answer marked"]],
   
   "sphere": [[SPHERE_VIDEO, SPHERE_VIDEO.alt], [SPHERE_VIDEO, SPHERE_VIDEO.alt], [SPHERE_VIDEO, SPHERE_VIDEO.alt]],
 };
@@ -785,9 +794,30 @@ function skillWeb(){
     </ul>`;
   return w;
 }
+/* her Figma board "экономика игры" (Nov 2025), redrawn in English: the ladder inside one skill and what XP depends on */
+function xpBoard(){
+  const STEPS = ["Zero", "Starting to get it", "Get it", "Solve the basics", "Apply in different situations", "Advanced", "Non-standard", "Master", "Expert"];
+  const XP = ["500", "1,200", "2,000", "5,000", "9,000", "100,000", "100,000", "100,000,000"];
+  const DEP = ["On which try the student solved the task", "How hard the task is within its program", "Which program the task belongs to", "Solved with a hint or without", "Has the student solved this kind of task before?"];
+  const Y = 46, G = 46, y = i => Y + i * G;
+  const t = (x, yy, c, v) => `<text class="${c}" x="${x}" y="${yy}">${v}</text>`;
+  let h = t(0, 14, "x-h", "Levels inside one skill");
+  h += `<line x1="6" y1="${y(0)}" x2="6" y2="${y(8)}" stroke="rgba(255,255,255,.22)"/>`;
+  STEPS.forEach((v, i) => { h += `<circle cx="6" cy="${y(i)}" r="4.5" fill="#cfe2ff"/>` + t(24, y(i) + 5, "x-s", v); });
+  XP.forEach((v, i) => { h += t(24, y(i) + G / 2 + 5, "x-n", v + " XP"); });
+  const reach = (x, to, color, a, b) => `<path d="M${x - 8} ${y(0)}H${x}V${y(to)}H${x - 8}" fill="none" stroke="${color}" stroke-width="1.6" stroke-dasharray="5 5"/>` + t(x + 10, y(to) + (b ? -3 : 5), "x-s", a) + (b ? t(x + 10, y(to) + 14, "x-n", b) : "");
+  h += reach(308, 4.5, "var(--ring-school)", "School base", "grades 6-9") + reach(284, 6, "var(--ring-exam)", "Exam level", "grades 10-11") + reach(260, 8, "var(--ring-higher)", "Higher math", "");
+  h += t(0, y(8) + 52, "x-h", "What XP depends on");
+  DEP.forEach((v, i) => { h += t(0, y(8) + 80 + i * 24, "x-s", v); });
+  const w = document.createElement("div"); w.className = "xp";
+  w.innerHTML = `<svg viewBox="0 0 420 596" role="img" aria-label="Working board: nine levels inside one skill, from zero to expert, with the XP needed for each step. School tasks lead up to applying the skill in different situations, exam tasks to non-standard, higher math to expert. Below: five things XP depends on: the try, the difficulty, the program, hints and whether this kind of task was solved before.">${h}</svg>`;
+  return w;
+}
 function picture(src, alt, cap){
   const f = document.createElement("figure");
   if (src === "web"){ f.className = "web-fig"; f.append(skillWeb()); return f; }
+  if (src === "xp"){ f.className = "web-fig xp-fig"; f.append(xpBoard()); const c = document.createElement("figcaption"); c.textContent = cap; f.append(c); return f; }
+  if (src && src.pair){ f.className = "pair"; for (const [s, a] of src.pair){ const img = new Image(); img.src = s; img.alt = a; img.draggable = false; f.append(img); } return f; }
   if (src && src.video){ const v = makeVideo(src); f.className = "vid"; f.append(videoBackdrop(v), v); }
   else if (src){ const img = new Image(); img.src = src; img.alt = alt; img.draggable = false; f.append(img); }
   else { const d = document.createElement("div"); d.className = "ph"; d.textContent = "Image to add"; f.append(d); }
