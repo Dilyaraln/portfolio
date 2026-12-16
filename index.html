@@ -56,8 +56,9 @@ body.is-case #bg::after{opacity:.78}
 
 
 :root{--pill-bg:rgba(255,255,255,.94);--pill-text:#111113}
-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:22px 32px;pointer-events:none}
+header .logo{justify-self:start} header .head-actions{justify-self:end}
 header > *{pointer-events:auto}
 header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;
   background:linear-gradient(var(--bg) 0%,rgba(5,5,6,.82) 55%,transparent)}
@@ -73,7 +74,7 @@ nav a:hover{color:var(--text)}
 .pill{padding:0 20px;text-decoration:none}
 .logo:focus-visible,nav a:focus-visible,.round:focus-visible,.pill:focus-visible,.step:focus-visible,.cta:focus-visible,.media:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .media:focus:not(:focus-visible){outline:none}
-@media (max-width:640px){ nav{display:none} header{padding:16px} }
+@media (max-width:640px){ nav{display:none} header{padding:16px;grid-template-columns:1fr auto} }
 
 
 .steps{position:fixed;left:32px;top:50%;transform:translateY(-50%);z-index:10;display:flex;align-items:flex-start;gap:14px}
