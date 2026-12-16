@@ -269,6 +269,7 @@ figcaption{font-size:var(--fs-xs);line-height:1.4;color:var(--text-dim);text-ali
 .gallery.few .work{width:min(360px,100%)}
 .work{break-inside:avoid;margin:0 0 40px}
 .gallery.few .work{margin:0}
+.gallery.few .work.wide{width:min(744px,100%);margin-top:24px}
 .work .tile{border-radius:var(--r-media);overflow:hidden;background:#111114;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .work .tile img,.work .tile video{display:block;width:100%;height:auto}
 .work figcaption{margin-top:14px;text-align:left}
@@ -426,7 +427,10 @@ const PROJECTS = [
      {video:FIGURES_VIDEO,   
       title:"My figures", note:"An iOS app for my Hirono figure collection"},
      
-     {video:DUMP_VIDEO, title:"Month Dump", note:"A prototype: AI picks the best photos of a month and cuts them into stickers"}]},
+     {video:DUMP_VIDEO, title:"Month Dump", note:"A prototype: AI picks the best photos of a month and cuts them into stickers"},
+     {img:"assets/cooldown-poster.jpg", wide:true, w:1600, h:1131,
+      alt:"Poster of the cooldown app: what sensory overload is, how sounds, breathing exercises and stim toys help, podcasts and articles for parents; next to it four app screens with a check of the child's state",
+      title:"cooldown", note:"An app for parents of autistic children who face sensory overload. Inclusive design competition. Illustrations by Rosina Gavrilash from Ouch!"}]},
 ];
 
 const list = document.getElementById("list");
@@ -830,13 +834,13 @@ function picture(src, alt, cap){
 
 function renderGallery(p, h){
   const g = document.createElement("div");
-  g.className = "gallery" + (p.gallery.length < 3 ? " few" : "");
+  g.className = "gallery" + (p.gallery.filter(it => !it.wide).length < 3 ? " few" : "");
   p.gallery.forEach((it, k) => {
-    const f = document.createElement("figure"); f.className = "work";
+    const f = document.createElement("figure"); f.className = "work" + (it.wide ? " wide" : "");
     const tile = document.createElement("div"); tile.className = "tile";
     if (k === 0) tile.id = "casePhoto";   
     if (it.video) tile.append(makeVideo(it.video));
-    else { const img = new Image(); img.src = it.img; img.alt = it.alt; img.loading = "lazy"; img.decoding = "async"; img.draggable = false; tile.append(img); }
+    else { const img = new Image(); img.src = it.img; img.alt = it.alt; if (it.w){ img.width = it.w; img.height = it.h; } img.loading = "lazy"; img.decoding = "async"; img.draggable = false; tile.append(img); }
     f.append(tile);
     if (it.title){
       const c = document.createElement("figcaption");
