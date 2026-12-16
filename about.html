@@ -48,6 +48,7 @@ nav a:hover{color:var(--text)}
 .portrait{width:var(--portrait-w);aspect-ratio:4/5;overflow:hidden;background:#141416;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.about strong{font-weight:600}
 .about{margin-top:28px;font-size:var(--fs-m);line-height:1.5;text-align:center;color:var(--text)}
 .gap{border:1px dashed rgba(255,255,255,.26);border-radius:24px;padding:14px 20px;font-size:var(--fs-s);line-height:1.45;color:var(--text-dim);text-align:left}
 .gap b{display:block;margin-bottom:4px;font-weight:500;color:var(--text)}
@@ -127,7 +128,7 @@ body.editing .note h2.ed{margin-right:44px;padding-right:0}
     <div class="portrait"><img src="assets/about/portrait.jpg?v=4" alt="Diliara smiling in a bookshop" width="1000" height="848"></div>
     
     <div class="about">
-      <p>hii, i'm diliara! At 14 I was sure of two things: I would become an engineer, and I would never work in education. Then my jobs, my friends and the people I met kept turning out to be about learning. Now how people learn is the question I can't put down, and I want to build a way of learning that doesn't exist yet.</p>
+      <p>hii, i'm diliara! At 14 I was sure of two things: I would become an engineer, and I would never work in education. Then my jobs, my friends and the people I met kept turning out to be about learning. <strong>Now how people learn is the question I can't put down,</strong> and I want to build a way of learning that doesn't exist yet.</p>
     </div>
   </section>
 
@@ -499,14 +500,19 @@ if (EDIT){
   document.body.classList.add("editing");
   const p = document.querySelector(".about p");
   if (p){
-    let old = p.textContent;
+    /* the paragraph has a bold part, so each run of text is saved on its own and the markup stays */
+    const runs = () => { p.normalize(); return [...p.childNodes].map(n => n.textContent.replace(/\s+/g, " ")); };
+    let old = runs(), html = p.innerHTML;
     p.contentEditable = "plaintext-only"; p.spellcheck = true;
     p.addEventListener("keydown", onEnter);
     p.addEventListener("blur", async () => {
-      const nw = p.textContent.replace(/\s+/g, " ").trim();
-      if (nw === old) return;
-      if (!nw){ p.textContent = old; editToast("Пустой текст не сохраняю. Вернула прежний.", true); return; }
-      try { await save({old, new: nw, raw: true}); old = nw; editToast("Сохранено"); }
+      const nw = runs();
+      if (nw.join("|") === old.join("|")) return;
+      if (nw.length !== old.length || nw.some(t => !t.trim())){ p.innerHTML = html; editToast("Нельзя удалить целиком жирную или обычную часть. Вернула прежний текст.", true); return; }
+      try {
+        for (let i = 0; i < nw.length; i++) if (nw[i] !== old[i]){ await save({old: old[i], new: nw[i], raw: true}); old[i] = nw[i]; }
+        html = p.innerHTML; editToast("Сохранено");
+      }
       catch (err){ editToast("Не сохранилось: " + err.message + ". Скопируй текст, чтобы не потерять, и напиши мне.", true); }
     });
   }
