@@ -167,12 +167,13 @@ body.focus .space{opacity:1}
 @keyframes drift{from{transform:rotateY(-3deg) rotateX(1deg)}to{transform:rotateY(3deg) rotateX(-1deg)}}
 .pic{--hh:calc(var(--h) * var(--k,1));position:absolute;height:var(--hh);width:calc(var(--hh) * var(--a));margin:calc(var(--hh) / -2) 0 0 calc(var(--hh) * var(--a) / -2);
   transform:rotateY(var(--t)) rotateX(var(--f)) translateZ(calc(var(--R) * -1));backface-visibility:hidden;
-  transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s ease,opacity .6s ease;filter:brightness(.32) saturate(.7);opacity:.75}
+  transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s ease,opacity .6s ease,width .6s ease,height .6s ease,margin .6s ease;filter:brightness(.32) saturate(.7);opacity:.75}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
 
 
 .pic.on{filter:none;opacity:1;transition-delay:var(--md)}
 .pic.off{opacity:0}
+.space.still .pic{transition:none}
 .space.empty{display:none}
 .bar.ghost{position:fixed;z-index:13;pointer-events:none;background:color-mix(in srgb,var(--c) 45%,#121214)}
 .bar.ghost[hidden]{display:none}
@@ -420,54 +421,69 @@ const pics = SLOTS.map(([t, f], i) => {
   return p;
 });
 function ratio(ph){ return Math.min(Math.max(ph.r, .5), 2.2); }
-function setPic(p, ph){ if (p.ph === ph) return; p.ph = ph; p.img.src = ph.src; p.el.style.setProperty("--a", ratio(ph)); }
+function flyRatio(ph){ return Math.min(ratio(ph), 1.6); }   /* in flight wide photos are cropped so neighbours do not overlap */
+function setPic(p, ph){ if (p.ph === ph) return; p.ph = ph; p.img.src = ph.src; p.el.style.setProperty("--a", flyRatio(ph)); }
 let tilt = {x: 0, y: 0}, aim = {x: 0, y: 0}, searchTimer = 0;
 function turnSphere(){ sphere.style.setProperty("--ry", (aim.y + tilt.y).toFixed(2) + "deg"); sphere.style.setProperty("--rx", (aim.x + tilt.x).toFixed(2) + "deg"); }
+/* picks a place on the sphere for every photo: free, inside the window, close to the bar */
+function pickPlaces(photos, k){
+  const pad = 12;
+  const bar = openBar.getBoundingClientRect(), blockers = card.hidden ? [bar] : [card.getBoundingClientRect(), bar];
+  const bx = (bar.left + bar.right) / 2, by = (bar.top + bar.bottom) / 2;
+  const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  const frame = {left: pad, top: 84, right: innerWidth - pad, bottom: innerHeight - pad};
+  /* any slot on the sphere can take any photo: pick the free places closest to the bar */
+  const slots = pics.map(q => ({q, r: q.el.getBoundingClientRect(), a: flyRatio(q.ph)}));
+  let plans = [{score: 0, taken: []}];
+  for (const ph of photos){
+    const next = [];
+    for (const s of slots){
+      const cx = (s.r.left + s.r.right) / 2, cy = (s.r.top + s.r.bottom) / 2, w = k * s.r.width * ratio(ph) / s.a, h = k * s.r.height;
+      const r = {left: cx - w / 2 - 8, right: cx + w / 2 + 8, top: cy - h / 2 - 8, bottom: cy + h / 2 + 8};
+      const area = Math.max(1, (r.right - r.left) * (r.bottom - r.top));
+      const own = blockers.reduce((sum, b) => sum + over(r, b), 0) / area * 10 + (1 - over(r, frame) / area) * 10 + Math.hypot(cx - bx, (r.top + r.bottom) / 2 - by) / 1000;
+      for (const plan of plans){
+        if (plan.taken.some(t => t.q === s.q)) continue;
+        next.push({score: plan.score + own + plan.taken.reduce((sum, t) => sum + over(r, t.r) / area, 0) * 10, taken: [...plan.taken, {q: s.q, r, ph}]});
+      }
+    }
+    plans = next.sort((x, y) => x.score - y.score).slice(0, 150);
+  }
+  return plans[0].taken;
+}
 function showSpace(it){
   clearTimeout(searchTimer);
   const photos = it.photos || [];
   space.classList.toggle("empty", !photos.length);
   if (!photos.length) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  
-  for (const p of pics){ p.el.className = "pic"; p.el.style.removeProperty("--md"); p.el.style.removeProperty("--k"); setPic(p, p.home); }
+  const k = photos.length === 1 ? 1.6 : photos.length < 4 ? 1.35 : 1;   /* fewer photos are shown larger */
+  /* photos take their places before the flight, so the ones that fly in are the ones that light up */
+  space.classList.add("still");
+  for (const p of pics){ p.el.className = "pic"; p.el.style.removeProperty("--md"); p.el.style.removeProperty("--k"); setPic(p, p.home); p.el.style.setProperty("--a", flyRatio(p.ph)); }
   sphere.style.transition = "none"; aim = {x: 0, y: 0}; turnSphere();
-  
-  if (!calm){ aim = {x: -6, y: 55}; turnSphere(); void sphere.offsetWidth; }
+  const taken = pickPlaces(photos, k), chosen = new Set(taken.map(c => c.q));
+  for (const c of taken){
+    if (c.q.ph === c.ph) continue;
+    const dist = p => Math.abs(p.t - c.q.t) + Math.abs(p.f - c.q.f);   /* the nearest copy of this photo takes the old one, so it does not fly twice side by side */
+    const twin = pics.filter(p => p.ph === c.ph && !chosen.has(p)).sort((x, y) => dist(x) - dist(y))[0];
+    if (twin) setPic(twin, c.q.ph);
+    setPic(c.q, c.ph);
+  }
+  if (!calm){ aim = {x: -6, y: 55}; turnSphere(); }
+  void sphere.offsetWidth;
+  space.classList.remove("still");
   sphere.style.transition = "";
   aim = {x: 0, y: 0}; turnSphere();
-  
+
   searchTimer = setTimeout(() => {
     if (!openBar) return;
-    const pad = 12;
-    const bar = openBar.getBoundingClientRect(), blockers = card.hidden ? [bar] : [card.getBoundingClientRect(), bar];
-    const bx = (bar.left + bar.right) / 2, by = (bar.top + bar.bottom) / 2;
-    const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-    const frame = {left: pad, top: 84, right: innerWidth - pad, bottom: innerHeight - pad};
-    /* any slot on the sphere can take any photo: pick the free places closest to the bar */
-    const slots = pics.map(q => ({q, r: q.el.getBoundingClientRect(), a: ratio(q.ph)}));
-    const k = photos.length === 1 ? 1.6 : photos.length < 4 ? 1.35 : 1;   /* fewer photos are shown larger */
-    let plans = [{score: 0, taken: []}];
-    for (const ph of photos){
-      const next = [];
-      for (const s of slots){
-        const cx = (s.r.left + s.r.right) / 2, cy = (s.r.top + s.r.bottom) / 2, w = k * s.r.width * ratio(ph) / s.a, h = k * s.r.height;
-        const r = {left: cx - w / 2 - 8, right: cx + w / 2 + 8, top: cy - h / 2 - 8, bottom: cy + h / 2 + 8};
-        const area = Math.max(1, (r.right - r.left) * (r.bottom - r.top));
-        const own = blockers.reduce((sum, b) => sum + over(r, b), 0) / area * 10 + (1 - over(r, frame) / area) * 10 + Math.hypot(cx - bx, (r.top + r.bottom) / 2 - by) / 1000;
-        for (const plan of plans){
-          if (plan.taken.some(t => t.q === s.q)) continue;
-          next.push({score: plan.score + own + plan.taken.reduce((sum, t) => sum + over(r, t.r) / area, 0) * 10, taken: [...plan.taken, {q: s.q, r, ph}]});
-        }
-      }
-      plans = next.sort((x, y) => x.score - y.score).slice(0, 150);
-    }
-    const chosen = new Map();
-    plans[0].taken.forEach((c, i) => { setPic(c.q, c.ph); c.q.el.style.setProperty("--k", k); chosen.set(c.q, c.r); c.q.order = i; });
-    for (const p of pics){
-      if (chosen.has(p)){ p.el.classList.add("on"); p.el.style.setProperty("--md", (p.order * .08).toFixed(2) + "s"); }
-      else p.el.classList.add("off");
-    }
+    taken.forEach((c, i) => {
+      const st = c.q.el.style;
+      st.setProperty("--md", (i * .08).toFixed(2) + "s"); st.setProperty("--k", k); st.setProperty("--a", ratio(c.ph));
+      c.q.el.classList.add("on");
+    });
+    for (const p of pics) if (!chosen.has(p)) p.el.classList.add("off");
   }, calm ? 30 : 1150);
 }
 function openCard(it, el, takeFocus){
